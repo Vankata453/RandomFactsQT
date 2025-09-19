@@ -16,6 +16,8 @@
 
 #include "random_facts_widget.hpp"
 
+#include "fact_manager.hpp"
+
 #include <QBoxLayout>
 #include <QIcon>
 #include <QLabel>
@@ -41,6 +43,7 @@ RandomFactsWidget::RandomFactsWidget(QWidget* parent) :
   m_resize_start_cursor_x(0)
 {
   setWindowFlags(Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint | Qt::Tool);
+  setAttribute(Qt::WA_DeleteOnClose);
   setAttribute(Qt::WA_TranslucentBackground);
   setMinimumWidth(300);
   setMaximumHeight(HEAD_WIDGET_HEIGHT);

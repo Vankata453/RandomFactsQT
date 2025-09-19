@@ -14,6 +14,8 @@
 //  You should have received a copy of the GNU General Public License
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+#pragma once
+
 #include <QWidget>
 
 class QLabel;
@@ -54,4 +56,8 @@ private:
   int m_resize_start_width;
   int m_resize_start_x;
   int m_resize_start_cursor_x;
+
+private:
+  RandomFactsWidget(const RandomFactsWidget&) = delete;
+  RandomFactsWidget& operator=(const RandomFactsWidget&) = delete;
 };

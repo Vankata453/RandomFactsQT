@@ -14,11 +14,11 @@
 //  You should have received a copy of the GNU General Public License
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#include <iostream>
-
+#include "fact_manager.hpp"
 #include "random_facts_widget.hpp"
 
 #include <QApplication>
+#include <QtDebug>
 
 int main(int argc, char* argv[])
 {
@@ -26,14 +26,18 @@ int main(int argc, char* argv[])
   {
     QApplication app(argc, argv);
 
-    RandomFactsWidget widget;
-    widget.show();
+    FactManager fact_manager;
+
+    RandomFactsWidget* widget = new RandomFactsWidget;
+    widget->show();
+
+    QObject::connect(widget, &QWidget::destroyed, &app, &QApplication::quit);
 
     return app.exec();
   }
   catch (const std::exception& err)
   {
-    std::cerr << "Uncaught exception: " << err.what() << std::endl;
+    qFatal("Uncaught exception: %s", err.what());
     return 1;
   }
 }
